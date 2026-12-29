@@ -13,7 +13,7 @@ Web terminals draw their output, so a screen reader hears nothing unless the app
 You need Node 22.18 or newer.
 
 ```bash
-git clone https://github.com/divyamarora595/build-day-23.git readout
+git clone https://github.com/divyamarora595/Readout.git readout
 cd readout
 npm install
 npm start
@@ -21,7 +21,7 @@ npm start
 
 Open http://localhost:5173 and play a recording.
 
-To add it to your own terminal, run `npm install github:divyamarora595/build-day-23`, then make one call:
+To add it to your own terminal, run `npm install github:divyamarora595/Readout`, then make one call:
 
 ```js
 import { Terminal } from '@xterm/xterm';
