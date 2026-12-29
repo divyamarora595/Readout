@@ -1,0 +1,119 @@
+{
+  "lighthouse": "13.9.1",
+  "results": {
+    "mobile": {
+      "fetched": [
+        "2026-12-29T16:27:44.419Z",
+        "2026-12-29T16:27:50.300Z",
+        "2026-12-29T16:27:56.261Z"
+      ],
+      "scores": {
+        "Performance": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "Accessibility": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "Best Practices": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "SEO": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "Agentic Browsing": {
+          "median": 50,
+          "runs": [
+            50,
+            50,
+            50
+          ]
+        }
+      },
+      "belowFull": [
+        "unused-css-rules",
+        "unused-javascript",
+        "llms-txt",
+        "ard-schema",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    "desktop": {
+      "fetched": [
+        "2026-12-29T16:28:02.155Z",
+        "2026-12-29T16:28:08.069Z",
+        "2026-12-29T16:28:13.735Z"
+      ],
+      "scores": {
+        "Performance": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "Accessibility": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "Best Practices": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "SEO": {
+          "median": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "Agentic Browsing": {
+          "median": 50,
+          "runs": [
+            50,
+            50,
+            50
+          ]
+        }
+      },
+      "belowFull": [
+        "unused-css-rules",
+        "unused-javascript",
+        "llms-txt",
+        "ard-schema",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  }
+}

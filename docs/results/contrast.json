@@ -1,0 +1,24 @@
+{
+  "measured": "2026-12-29T16:26:02.723Z",
+  "method": "worst pixel behind each piece of text",
+  "states": [
+    {
+      "state": "before playing",
+      "checked": 20,
+      "lowest": 5.48,
+      "at": "in the terminal"
+    },
+    {
+      "state": "after pip install",
+      "checked": 83,
+      "lowest": 5.28,
+      "at": "5.3/5.3 MB"
+    },
+    {
+      "state": "text view open",
+      "checked": 2,
+      "lowest": 13.58,
+      "at": "Close"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "measured": "2026-12-29T16:25:58.536Z",
+  "scans": [
+    {
+      "state": "before playing",
+      "axe": "4.14.1",
+      "rulesPassed": 35,
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".name",
+            "h1",
+            ".lede",
+            "#picker-label",
+            "button[data-cast=\"npm\"]",
+            "button[data-cast=\"pip\"]",
+            "button[data-cast=\"git\"]",
+            "#command",
+            "#status",
+            "#open",
+            "footer > p",
+            "kbd:nth-child(1)",
+            "kbd:nth-child(2)",
+            "#said-label",
+            "#count",
+            "label:nth-child(2) > span",
+            "label:nth-child(3) > span"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "after git clone",
+      "axe": "4.14.1",
+      "rulesPassed": 37,
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".name",
+            "h1",
+            ".lede",
+            "#picker-label",
+            "button[data-cast=\"npm\"]",
+            "button[data-cast=\"pip\"]",
+            "#command",
+            "#status",
+            "div:nth-child(1) > span",
+            ".xterm-rows > div:nth-child(2) > span",
+            ".xterm-rows > div:nth-child(3) > span",
+            "div:nth-child(4) > span",
+            "div:nth-child(5) > span",
+            "div:nth-child(6) > span",
+            "div:nth-child(8) > span",
+            "div:nth-child(9) > span",
+            "#open",
+            "footer > p",
+            "kbd:nth-child(1)",
+            "kbd:nth-child(2)",
+            "#said-label",
+            "#count",
+            "label:nth-child(2) > span",
+            "label:nth-child(3) > span",
+            "li:nth-child(1)",
+            "li:nth-child(2)",
+            "li:nth-child(3)",
+            ".done"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "text view open",
+      "axe": "4.14.1",
+      "rulesPassed": 17,
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            "textarea[autofocus=\"\"]",
+            "dialog > button"
+          ]
+        }
+      ]
+    }
+  ]
+}
