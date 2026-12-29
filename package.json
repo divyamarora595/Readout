@@ -1,0 +1,53 @@
+{
+  "name": "readout",
+  "version": "0.1.0",
+  "description": "An xterm.js add-on that reads finished terminal output to screen readers and skips the spinners.",
+  "keywords": [
+    "xterm",
+    "xterm-addon",
+    "accessibility",
+    "screen-reader",
+    "terminal"
+  ],
+  "license": "MIT",
+  "author": "Divyam Arora",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divyamarora595/build-day-23.git"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "start": "vite demo --port 5173",
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p demo",
+    "test": "npm run check && npm run test:core && npm run test:demo",
+    "test:core": "node --test \"tests/*.test.ts\"",
+    "test:demo": "playwright test",
+    "shots": "playwright test screenshots --update-snapshots",
+    "results": "SAVE_RESULTS=1 playwright test count accessibility",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "@xterm/xterm": ">=5.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@xterm/headless": "^6.0.0",
+    "@xterm/xterm": "^6.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
