@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Readout is an xterm.js add-on that reads finished terminal lines to screen readers and skips the spinners." />
+    <title>Readout demo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2314181e'/%3E%3Cpath d='M4 5h8M4 8h5' stroke='%23ffb454' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="name">Readout</p>
+        <h1>Only finished lines get read aloud.</h1>
+        <p class="lede">
+          An add-on for xterm.js terminals. It waits for output to settle, then
+          hands the result to the screen reader.
+        </p>
+      </header>
+
+      <div class="picker" role="group" aria-labelledby="picker-label">
+        <span id="picker-label">Play a real recording</span>
+        <button type="button" data-cast="npm">npm install</button>
+        <button type="button" data-cast="pip">pip install</button>
+        <button type="button" data-cast="git">git clone</button>
+      </div>
+
+      <div class="stage">
+        <section class="glass shell" data-state="ready" aria-labelledby="command">
+          <header>
+            <h2 id="command">Terminal</h2>
+            <p id="status">Pick a recording</p>
+          </header>
+          <div id="screen"></div>
+          <footer>
+            <button type="button" id="open">Open as text</button>
+            <p>or press <kbd>Alt</kbd> <kbd>F2</kbd> in the terminal</p>
+          </footer>
+        </section>
+
+        <section class="glass said" aria-labelledby="said-label">
+          <header>
+            <h2 id="said-label">What a screen reader gets</h2>
+            <p id="count">0 updates</p>
+          </header>
+          <fieldset>
+            <legend>Read by</legend>
+            <label><input type="radio" name="reader" value="readout" checked /><span>Readout</span></label>
+            <label><input type="radio" name="reader" value="xterm" /><span>screenReaderMode</span></label>
+          </fieldset>
+          <ol id="log" tabindex="0" aria-labelledby="said-label"></ol>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
