@@ -33,6 +33,7 @@
     "test": "npm run check && npm run test:core && npm run test:demo",
     "test:core": "node --test \"tests/*.test.ts\"",
     "test:demo": "playwright test",
+    "test:speech": "playwright test --config playwright.speech.config.ts",
     "shots": "playwright test screenshots --update-snapshots",
     "results": "SAVE_RESULTS=1 playwright test count accessibility",
     "lighthouse": "node scripts/lighthouse.mjs",
@@ -43,6 +44,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@guidepup/guidepup": "^0.41.1",
+    "@guidepup/playwright": "^0.22.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@xterm/headless": "^6.0.0",
