@@ -2,20 +2,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test, type Browser } from '@playwright/test';
 import headless from '@xterm/headless';
 import { speakable } from '../src/settle.ts';
+import { countFrames } from './frames.ts';
 
 // Counts what reaches the live region while the demo plays each recording at
 // real speed. The observer is added by this test and shares no code with the demo.
 const recordings = { 'npm install': 'npm-install', 'pip install': 'pip-install', 'git clone': 'git-clone' };
 const readers = ['Readout', 'screenReaderMode'];
-
-/** Text that only exists while something is in progress. */
-const FRAMES = [
-  /[\u2800-\u28ff]/g, // npm: braille spinner
-  /(?<=\.\.\. (?:[-\\|/] )*)[-\\|/](?= |$)/gm, // pip: - \ | / spinner after "..."
-  /[━╸╺]+ ([\d.]+)\/(?!\1\b)/g, // pip: a bar that is not full yet
-  /\d+% \(\d+\/\d+\)(?:, [\d.]+ [KMG]iB \| [\d.]+ [KMG]iB\/s)?(?!, (?:done|[\d.]))/g, // git: a percentage without "done"
-];
-const countFrames = (text: string) => FRAMES.reduce((sum, frame) => sum + (text.match(frame)?.length ?? 0), 0);
 
 const load = (file: string): string =>
   readFileSync(new URL(`../fixtures/${file}.cast`, import.meta.url), 'utf8')
