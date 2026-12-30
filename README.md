@@ -101,13 +101,16 @@ I searched GitHub on 29 December 2026 for `xterm screen reader`, `xterm.js acces
 | --- | --- |
 | Accessibility scan, axe-core 4.14 | No violations in three states. [Details](docs/results/axe.json) |
 | Lowest text contrast, measured from pixels | 5.28 to 1. [Details](docs/results/contrast.json) |
+| VoiceOver on macOS 26.6, 31 December | With Readout it spoke no spinner or progress frame in the three recordings, and every exit code. With `screenReaderMode` it spoke frames in all three. [Details](docs/results/voiceover.json) |
+| NVDA | Not tested yet |
 | Lighthouse 13.9.1, mobile and desktop | Performance 100, Accessibility 100, Best Practices 100, SEO 100, Agentic Browsing 50. [Details](docs/results/lighthouse.json) |
 
-Lighthouse scores are the median of three runs on the built demo, served locally. Run `npm test` for all tests. The browser tests need Google Chrome.
+Lighthouse scores are the median of three runs on the built demo, served locally. Run `npm test` for all tests. The browser tests need Google Chrome. `npm run voiceover` repeats the VoiceOver check on a Mac.
 
 ## Known limits
 
-- It has not been tested with a real screen reader. The counts show what reaches the live region, not what NVDA, JAWS or VoiceOver say.
+- It has not been tested with NVDA or JAWS. A test for NVDA is set up in GitHub Actions but has not run yet.
+- The VoiceOver check is one run on one Mac. People who use a screen reader every day have not tried it.
 - Text that waits on the cursor's line is not read. That includes questions like `Proceed (y/n)?`. The text view shows them.
 - Output that never pauses is read when it stops. Only the last 20 lines are read, after a count of the lines left out.
 - The first frame of a repainted block can be read if it rests for 150 ms before the first repaint. A block that stalls for two seconds can be read too.

@@ -34,6 +34,7 @@
     "test:core": "node --test \"tests/*.test.ts\"",
     "test:demo": "playwright test",
     "test:speech": "playwright test --config playwright.speech.config.ts",
+    "voiceover": "node scripts/voiceover.mjs",
     "shots": "playwright test screenshots --update-snapshots",
     "results": "SAVE_RESULTS=1 playwright test count accessibility",
     "lighthouse": "node scripts/lighthouse.mjs",
