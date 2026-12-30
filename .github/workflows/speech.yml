@@ -1,0 +1,36 @@
+name: Screen readers
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  speech:
+    name: ${{ matrix.reader }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { reader: NVDA, os: windows-2025 }
+          - { reader: VoiceOver, os: macos-15 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npx -y @guidepup/setup@0.30.0 setup --ci
+      - run: npm ci --no-audit --no-fund
+      - run: npx -y @guidepup/setup@0.30.0 install
+      - run: npx playwright install chromium
+      - run: npm run test:speech
+      - name: Show what was spoken
+        if: always()
+        shell: bash
+        run: |
+          { echo '```json'; cat test-results/speech-*.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
