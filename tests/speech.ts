@@ -95,8 +95,10 @@ for (const recording of recordings) {
 }
 
 test('the same check does hear frames from screenReaderMode', () => {
-  const frames = load().filter(({ reader }) => reader === 'screenReaderMode').map((result) => result.frames);
-  expect(Math.max(...frames)).toBeGreaterThan(0);
+  // NVDA does not speak the npm spinner, so only the other two must have frames.
+  for (const { recording, reader, frames } of load()) {
+    if (reader === 'screenReaderMode' && recording !== 'npm install') expect(frames, recording).toBeGreaterThan(0);
+  }
 });
 
 test.afterAll(async ({ browser }) => {
