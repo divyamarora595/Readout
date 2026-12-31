@@ -111,7 +111,7 @@ Lighthouse scores are the median of three runs on the built demo, served locally
 
 - It has not been tested with JAWS.
 - The NVDA and VoiceOver checks are automatic and only play the three recordings. People who use a screen reader every day have not tried it.
-- The VoiceOver job in GitHub Actions often fails because no Mac is free or VoiceOver does not start. The VoiceOver result above is one run on one Mac.
+- The VoiceOver job in GitHub Actions can wait for hours, or be cancelled, when no Mac is free. The VoiceOver result above is one run on one Mac.
 - Text that waits on the cursor's line is not read. That includes questions like `Proceed (y/n)?`. The text view shows them.
 - Output that never pauses is read when it stops. Only the last 20 lines are read, after a count of the lines left out.
 - The first frame of a repainted block can be read if it rests for 150 ms before the first repaint. A block that stalls for two seconds can be read too.
