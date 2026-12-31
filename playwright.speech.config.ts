@@ -5,6 +5,6 @@ import config from './playwright.config.ts';
 export default withGuidepup({
   ...config,
   testMatch: 'speech.ts',
-  timeout: 240_000,
+  timeout: 20 * 60_000, // all recordings in one test, at speaking speed
   use: { ...config.use, channel: undefined },
 });
